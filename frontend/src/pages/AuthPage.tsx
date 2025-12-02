@@ -5,7 +5,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { ThemeToggle } from '../components/ThemeToggle';
 
 interface AuthPageProps {
-  onBack: () => void;
+  onBack?: () => void;
 }
 
 export const AuthPage = ({ onBack }: AuthPageProps) => {
@@ -16,11 +16,6 @@ export const AuthPage = ({ onBack }: AuthPageProps) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const main = async () =>{
-    const resposne = await fetch('http://localhost:5000/api/auth/login');
-    const data = await resposne.json();
-    console.log(data);
-  }
 
   const { isDark } = useTheme();
 
@@ -41,9 +36,10 @@ export const AuthPage = ({ onBack }: AuthPageProps) => {
     e.preventDefault();
     setError('');
     setLoading(true);
-
+    window.location.href  = "/live-feed";
     try {
       if (isLogin) {
+        console.log("Logging in with", { email, password });
       } else {
         if (!fullName.trim()) {
           setError('Please enter your full name');

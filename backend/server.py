@@ -17,7 +17,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("traffic-server")
 
-app = Flask(_name_)
+app = Flask(__name__)
 CORS(app)
 
 YOLO_MODEL_PATH = "yolov8n.pt"
@@ -260,7 +260,7 @@ def analyze_traffic():
         logger.exception("Unhandled exception in /analyze")
         return jsonify({"error": "Internal server error", "details": str(e)}), 500
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     logger.info("Starting Traffic Light Control System API")
     logger.info("Endpoints: POST /analyze  GET /health  GET /test")
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    app.run(debug=True, host="0.0.0.0", port=5000) 
